@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="logo">Course Catalog</a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/">All Courses</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="/">← Back to Courses</a>
+    </div>
+
+    <div class="course-detail">
+      <div class="course-detail-header">
+        <div>
+          <h1><%= course.name %></h1>
+          <p class="course-code-detail">Course Code: <%= course.code %></p>
+        </div>
+        <div class="price-tag">$<%= course.price %></div>
+      </div>
+
+      <div class="course-meta">
+        <span class="meta-item">⏱️ Duration: <%= course.duration %></span>
+        <span class="meta-item">📊 Level: <%= course.level %></span>
+        <span class="meta-item">👨‍🏫 Instructor: <%= course.instructor %></span>
+      </div>
+
+      <section class="course-section">
+        <h2>Description</h2>
+        <p><%= course.description %></p>
+      </section>
+
+      <% if (course.topics && course.topics.length > 0) { %>
+        <section class="course-section">
+          <h2>Topics Covered</h2>
+          <ul class="topics-list">
+            <% course.topics.forEach(topic => { %>
+              <li><%= topic %></li>
+            <% }) %>
+          </ul>
+        </section>
+      <% } %>
+
+      <% if (course.prerequisites && course.prerequisites.length > 0) { %>
+        <section class="course-section">
+          <h2>Prerequisites</h2>
+          <ul class="prerequisites-list">
+            <% course.prerequisites.forEach(prereq => { %>
+              <li><%= prereq %></li>
+            <% }) %>
+          </ul>
+        </section>
+      <% } %>
+
+      <div class="course-actions">
+        <button class="btn btn-primary btn-large">Enroll Now</button>
+        <button class="btn btn-secondary btn-large">Add to Wishlist</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Course Catalog. Built with Express & EJS.</p>
+    </div>
+  </footer>
+</body>
+</html>
